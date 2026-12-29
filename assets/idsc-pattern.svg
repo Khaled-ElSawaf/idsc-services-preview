@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 492" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="base" x2="0.2" y2="1">
+      <stop stop-color="#0a4965"/><stop offset="1" stop-color="#074360"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#003a56"/><stop offset="1" stop-color="#004260"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#base)" d="M0 0H2048V492H0Z"/>
+  <g fill="url(#edge)">
+    <path d="M98 72L696 350 1324 87V177L696 443 98 164Z"/>
+    <path d="M0 158L530 405 426 453 0 254Z" opacity=".55"/>
+    <path d="M1228 56L1360 0H1576L1330 104Z"/>
+    <path d="M1574 49L2048 271V363L1574 141Z"/>
+    <path d="M1870 0H2048V84Z" opacity=".7"/>
+    <path d="M448 492L1482 62V152L668 492Z" opacity=".84"/>
+    <path d="M913 492L1482 256V356L1154 492Z"/>
+    <path d="M1574 252L1942 424 1801 484 1574 374Z" opacity=".78"/>
+    <path d="M1542 492L2048 279V378L1774 492Z"/>
+  </g>
+  <path fill="#003854" opacity=".3" d="M1390 0H1482V355L1390 393ZM1574 0H1666V415L1574 374Z"/>
+</svg>
