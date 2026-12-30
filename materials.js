@@ -32,7 +32,7 @@ function serviceMaterials(s){
  };
  const entries=sections[s.id];
  if(!entries)return '';
- return '<section class="service-stories">'+(s.id==='training'?'<video class="academy-video" dir="ltr" controls playsinline preload="none" poster="assets/academy-title.svg" src="assets/days-promo-hq.mp4" aria-label="IDSC Academy – Days Promo HQ"></video>'+completedAcademyPrograms()+'<h2>'+tr('مجالات ومسارات التدريب','Training fields and tracks')+'</h2>':'')+entries.map(({image,file,art,mark,title,body,extra,groups=[]},i)=>{
+ return '<section class="service-stories">'+(s.id==='smart-library'?'<video class="academy-video library-video" dir="ltr" controls playsinline preload="metadata" poster="assets/slis-cover.jpg" src="assets/slis.mp4" aria-label="'+tr('نظام المكتبة الذكي','Smart Library System')+'"></video>':'')+(s.id==='training'?'<video class="academy-video" dir="ltr" controls playsinline preload="none" poster="assets/academy-title.svg" src="assets/days-promo-hq.mp4" aria-label="IDSC Academy – Days Promo HQ"></video>'+completedAcademyPrograms()+'<h2>'+tr('مجالات ومسارات التدريب','Training fields and tracks')+'</h2>':'')+entries.map(({image,file,art,mark,title,body,extra,groups=[]},i)=>{
  const path=asset('examples/'+(art||file||image+'.png'));
  const target=file?' id="track-'+i+'" tabindex="-1"':'';
  const markHtml=mark?'<img class="story-mark" alt="" src="'+asset('examples/'+image+'-mark.png')+'">':'';
