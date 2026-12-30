@@ -9,10 +9,14 @@ function serviceMaterials(s){
  {image:'finance',mark:true,title:tr('النظام المالي المتكامل','Integrated financial system'),
  body:tr('قام المركز بتصميم وتطوير النظام المالي لعدد من الجهات. ويقوم النظام المالي بتسهيل أعمال الإدارة العليا في متابعة الأداء المالي والإداري للمؤسسة، والاستخدام الأمثل لموارد المؤسسة البشرية والمالية، والارتقاء بالأداء المالي والإداري للمؤسسة. كما يقوم بتقديم الدعم المالي والإداري لجميع القطاعات والإدارات في الوقت المناسب، وذلك لتنفيذ خطط المؤسسة المختلفة.','IDSC designed and developed this system for several organizations. It helps senior management monitor financial and administrative performance, make effective use of human and financial resources, and provide timely support to all departments as they implement their plans.'),
  groups:[[tr('جهات تم التعامل معها','Organizations served'),clients('cairo localDev desert aswan library labor gharbia sharqia criminology northSinai')]]}],
- 'smart-library':[{image:'library',mark:true,title:tr('نظام المكتبة الذكي (SLIS)','Smart Library Information System (SLIS)'),
- body:tr('يُعد نظام المكتبة الإلكتروني أحد المشروعات العربية الرائدة، وذلك لتوفير إدارة إلكترونية متكاملة للمكتبات، إذ تم تصميمه ليتناسب مع أحدث المعايير والمواصفات العالمية في مجال إدارة معلومات المكتبات. ويُعد النظام نقلة نوعية في نظم إدارة المكتبات، وتمثل الإصدارة الجديدة للنظام التزامًا من جانب مركز المعلومات ودعم اتخاذ القرار نحو المكتبة العربية لتصبح في موقع ريادي بين الدول.','This integrated electronic library management system was designed to meet international standards for library information management. The new release reflects IDSC’s commitment to advancing Arab libraries.'),
- extra:tr('تم توطين الإصدارات السابقة للنظام في ٢٥ جهة مختلفة.','Earlier versions were deployed at 25 organizations.'),
- groups:[[tr('جهات طُبّق بها إصدار سبتمبر ٢٠٢٢','September 2022 deployments'),clients('culture planning')]]}],
+ 'smart-library':[
+ {image:'library',mark:true,art:'slis-reader.jpg',title:tr('نظام المكتبة الذكي (SLIS)','Smart Library System (SLIS)'),
+ body:tr('طوّر مركز المعلومات ودعم اتخاذ القرار نظام المكتبة الذكي لإدارة المكتبات إلكترونيًا وفق المعايير الدولية لإدارة معلومات المكتبات. يتيح النظام لأمناء المكتبات تنظيم المقتنيات وفهرستها ومتابعة الإعارة، وللقرّاء البحث في الفهرس والوصول إلى مصادر المعرفة.','IDSC developed the Smart Library System in line with international standards for managing library information. Librarians can catalog collections and manage loans. Readers can search the catalog and find resources.'),
+ extra:tr('استخدمت ٢٥ جهة إصدارات سابقة من النظام. وطبّقت وزارتا الثقافة والتخطيط والتنمية الاقتصادية إصدار سبتمبر ٢٠٢٢.','Earlier versions were used by 25 organizations. The Ministry of Culture and the Ministry of Planning and Economic Development implemented the September 2022 release.')},
+ {image:'slis-search',art:'slis-search.jpg',title:tr('بوابة مكتبة مركز المعلومات ودعم اتخاذ القرار','IDSC Library Portal'),
+ body:tr('أنشأ المركز مكتبته عام ١٩٨٧ لدعم اتخاذ القرار. وتخدم المكتبة باحثي المركز والباحثين من خارجه، وتضم مصادر في التنمية الاقتصادية والاجتماعية والإدارة وتكنولوجيا المعلومات.','IDSC established its library in 1987 to support decision-making. Its collections cover economic and social development, management and information technology, serving both IDSC staff and external researchers.'),
+ groups:[[tr('البحث في المقتنيات','Searching the collection'),[tr('البحث في الكتب والتقارير والدراسات والمراجع.','Find books, reports, studies and reference works.'),tr('البحث المتقدم في المصادر الإلكترونية وقواعد البيانات.','Use advanced search across digital resources and databases.')]],
+ [tr('المعرفة من أجل التنمية','Knowledge for development'),[tr('تصفّح أحدث المقتنيات ومقترحات القراءة.','Browse new acquisitions and reading recommendations.'),tr('متابعة موضوعات الساعة ونشرات المكتبة وأخبارها وفعالياتها.','Explore current topics, library bulletins, news and events.')]]]}],
  dashboards:[{image:'dashboard',title:tr('نظام اللوحات المعلوماتية الذكية','Intelligent dashboards'),
  groups:[[tr('تجيب اللوحات المعلوماتية عن الأسئلة البحثية التالية','Questions answered by the dashboards'),lng?['What happened?','Why did it happen?','What is expected to happen?','What interventions are needed?']:['ماذا حدث؟','لماذا حدث؟','ماذا يُتوقع أن يحدث؟','وما التدخلات المطلوبة؟']]]}],
  polls:[{image:'polls',mark:true,title:tr('مركز استطلاعات وبحوث الرأي العام','Public Opinion Polling and Research Center'),
@@ -28,8 +32,8 @@ function serviceMaterials(s){
  };
  const entries=sections[s.id];
  if(!entries)return '';
- return '<section class="service-stories">'+(s.id==='training'?'<video class="academy-video" dir="ltr" controls playsinline preload="none" poster="assets/academy-title.svg" src="assets/days-promo-hq.mp4" aria-label="IDSC Academy – Days Promo HQ"></video>'+completedAcademyPrograms()+'<h2>'+tr('مجالات ومسارات التدريب','Training fields and tracks')+'</h2>':'')+entries.map(({image,file,mark,title,body,extra,groups=[]},i)=>{
- const path=asset('examples/'+(file||image+'.png'));
+ return '<section class="service-stories">'+(s.id==='training'?'<video class="academy-video" dir="ltr" controls playsinline preload="none" poster="assets/academy-title.svg" src="assets/days-promo-hq.mp4" aria-label="IDSC Academy – Days Promo HQ"></video>'+completedAcademyPrograms()+'<h2>'+tr('مجالات ومسارات التدريب','Training fields and tracks')+'</h2>':'')+entries.map(({image,file,art,mark,title,body,extra,groups=[]},i)=>{
+ const path=asset('examples/'+(art||file||image+'.png'));
  const target=file?' id="track-'+i+'" tabindex="-1"':'';
  const markHtml=mark?'<img class="story-mark" alt="" src="'+asset('examples/'+image+'-mark.png')+'">':'';
  const paragraphs=[body,extra].filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join('');
