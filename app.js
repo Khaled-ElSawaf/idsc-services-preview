@@ -10,7 +10,8 @@ function render(){document.documentElement.lang=lng?'en':'ar';document.documentE
 const serviceMenu = [
  ['virtual-tours','الجولات الافتراضية','Virtual tours','تصوير بانورامي وأفلام وثائقية','360° photography and documentaries'],
  ['websites','المواقع والبوابات','Websites & portals','مواقع رسمية وخدمات إلكترونية','Institutional sites and online services'],
- ['systems','النظم المؤسسية','Enterprise systems','إدارة الموارد والمعرفة والمكتبات','Resources, knowledge and libraries'],
+ ['systems','النظم المؤسسية','Enterprise systems','إدارة الموارد والمعرفة','Resource and knowledge management'],
+ ['smart-library','نظام المكتبة الذكي','Smart Library System','إدارة المكتبات وإتاحة المعرفة','Library management and access to knowledge'],
  ['dashboards','اللوحات المعلوماتية','Dashboards','تحليل البيانات ومتابعة الأداء','Data analysis and performance tracking'],
  ['infrastructure','البنية التحتية','IT infrastructure','استشارات تقنية وشبكات وأمن معلومات','IT consulting, networks and security'],
  ['hosting','الاستضافة ومراكز البيانات','Hosting & data centers','استضافة المواقع والتطبيقات والبيانات','Web, application and data hosting'],
@@ -20,8 +21,7 @@ const serviceMenu = [
  ['research','البحوث والدراسات','Research & studies','دراسات قطاعية وتقارير السوق','Sector studies and market reports'],
  ['strategies','الاستراتيجيات','Strategies','إعداد الخطط الوطنية ومتابعة التنفيذ','National planning and monitoring'],
  ['training','IDSC Academy','IDSC Academy','تدريب وبناء قدرات','Training and capacity building'],
- ['design','التصميم والمطبوعات','Design & publications','هويات بصرية وتصميم المطبوعات','Visual identity and print design'],
- ['marketing','التسويق الرقمي','Digital marketing','إدارة الحملات والمحتوى والنشر الإلكتروني','Campaigns, content and digital publishing'],
+ ['design','التصميم الجرافيكي','Graphic Design','هويات بصرية وحملات رقمية ونشر إلكتروني','Visual identities, digital campaigns and publishing'],
  ['sponsorship','الرعاية المؤسسية','Institutional sponsorship','فرص الرعاية والأسعار وخطوات المشاركة','Opportunities, pricing and how to participate'],
 ];
 function renderCards(){
@@ -35,7 +35,7 @@ function serviceOffer(s){
  return '<ul class="track-list">'+academyTracks.map((t,i)=>'<li><button type="button" data-track="track-'+i+'">'+esc(t.title[lng])+'</button></li>').join('')+'</ul>';
 }
 function list(items){return '<ul>'+items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>'}
-function route(scroll=true){document.querySelector('.academy-video')?.pause?.();let hash=location.hash||'#home';let m=hash.match(/^#service\/([\w-]+)$/);let s=m&&catalog.find(x=>x.id===m[1]);document.title=(s?label(s)+' | ':'')+tr('خدمات المركز','IDSC Services');if(s){$('#main').classList.add('hide');$('#detail').classList.add('open');$('#detail').innerHTML='<div class="detail-hero"><div class="wrap"><a class="back" href="#services">'+tr('← العودة إلى كل الخدمات','← Back to all services')+'</a><h1>'+esc(label(s))+'</h1><p>'+esc(desc(s))+'</p><div class="actions"><button class="btn" data-request="'+s.id+'">'+(s.id==='sponsorship'?tr('استفسر عن الرعاية','Inquire about sponsorship'):tr('اطلب هذه الخدمة','Request this service'))+'</button><button class="btn outline" id="share">'+tr('نسخ رابط الخدمة','Copy service link')+'</button></div></div></div>'
+function route(scroll=true){document.querySelector('#detail video')?.pause?.();let hash=location.hash||'#home';if(hash==='#service/marketing'){hash='#service/design';history.replaceState(null,'',hash)}let m=hash.match(/^#service\/([\w-]+)$/);let s=m&&catalog.find(x=>x.id===m[1]);document.title=(s?label(s)+' | ':'')+tr('خدمات المركز','IDSC Services');if(s){$('#main').classList.add('hide');$('#detail').classList.add('open');$('#detail').innerHTML='<div class="detail-hero"><div class="wrap"><a class="back" href="#services">'+tr('← العودة إلى كل الخدمات','← Back to all services')+'</a><h1>'+esc(label(s))+'</h1><p>'+esc(desc(s))+'</p><div class="actions"><button class="btn" data-request="'+s.id+'">'+(s.id==='sponsorship'?tr('استفسر عن الرعاية','Inquire about sponsorship'):tr('اطلب هذه الخدمة','Request this service'))+'</button><button class="btn outline" id="share">'+tr('نسخ رابط الخدمة','Copy service link')+'</button></div></div></div>'
   + '<div class="wrap"><div class="detail-grid"><div><article class="detail-box"><h2>'+tr('ما الذي نقدمه؟','What we offer')+'</h2>'+serviceOffer(s)+'</article>'+'</div><aside><div class="detail-box"><h2>'+tr('لمن تناسب هذه الخدمة؟','Suitable organizations')+'</h2>'+list(s.sectors.map(k=>sectors[k][lng]))+'</div></aside></div>'
   +(s.id==='dashboards'?'<article class="detail-box"><h2>'+tr('مثال تفاعلي توضيحي','Interactive illustration')+'</h2><div class="mini-demo"><label for="period">'+tr('الفترة (بيانات افتراضية)','Period (synthetic data)')+'</label> <select id="period"><option>2025</option><option>2026</option></select><div class="bars" id="bars">'+[38,56,49,77,65,88].map(n=>'<div style="height:'+n+'%"></div>').join('')+'</div></div></article>':'')
   +(s.id==='sponsorship'?sponsorshipPage():serviceMaterials(s))+'</div>'

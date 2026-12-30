@@ -34,7 +34,7 @@ function projectCard(key, url, title, subtitle, photo) {
   return url?'<a class="project-card" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+content+'</a>':'<div class="project-card">'+content+'</div>';
 }
 function projectGallery(id){
-  if(id==='marketing')return publicationGallery();
+  if(id==='design')return publicationGallery();
   if(id==='virtual-tours'){
     const cards=tours.map(([ar,en,photo,key,url])=>{
       const prefix=key==='tourism'?tr('رحلة العائلة المقدسة – ','Holy Family Journey – '):'';

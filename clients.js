@@ -74,7 +74,7 @@ const clientsByService = {
   // تعاقدات.xlsx — الاستضافة وتجديد الاستضافة، 2020/2021 إلى 2026/2027
   hosting:['mfa','tourism','localDev','youth','parliament','azhar','ports','meteorology','gothi','competition','central','harmony','criminology','reconstruction','medicalRisk','udf','housing','able','rural','etf','tennis','fencing','matrouh','redsea','newValley','sharqia','gharbia'],
   websites:['southSinai','aswan','portSaid','suez','dentistry','medicalRisk','reconstruction','criminology','arabAfrican','culture'],
-  systems:['iti','localDev','southSinai','ict','humanRights','tourism','competition','planning','newValley','aswan','tourismPromotion','cairo','desert','library','labor','gharbia','sharqia','criminology','northSinai','culture','sharjah','sudanHealth','apparel','youth'],
+  systems:['iti','localDev','southSinai','ict','humanRights','tourism','competition','planning','newValley','aswan','tourismPromotion','cairo','desert','library','labor','gharbia','sharqia','criminology','northSinai','sharjah','sudanHealth','apparel','youth'],
   dashboards:['culture','youth','southSinai','northSinai'],
   polls:['saudiGerman','beheira'],
   mobile:['culture','southSinai','consumer','youth','harmony','sharqia'],
@@ -83,7 +83,7 @@ const clientsByService = {
   research:['npc'],
   strategies:[],
   training:['mwri','youth','ida','gasco'],
-  marketing:['dentistry','aswan','southSinai'],
+  'smart-library':['culture','planning'],
   documentation:['redsea','asyut','sohag','nppa']
 };
 // Use the Arabic institution type for a consistent order in both languages.
