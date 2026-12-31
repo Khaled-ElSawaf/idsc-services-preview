@@ -1,33 +1,83 @@
 const translations={meetingAddress:'Meeting address *',meetingMap:'Meeting location on Google Maps (optional)',findPlace:'Search',clearPlace:'Remove location',meetingDate:'Proposed meeting date *',meetingTime:'Proposed meeting time *',gov:'Cabinet of Ministers',center:'Information and Decision Support Center',home:'Home',services:'Services',contact:'Contact',request:'Request a service',eyebrow:'For organizations and institutions',headline:'IDSC Services',intro:'We bring research expertise, digital technology and visual creativity together to help your organization transform and make better decisions.',explore:'Explore services →',ctaHead:'Let’s discuss your organization’s needs',ctaSub:'Start with an inquiry or request a tailored proposal for one or several services.',cOver:'Client services',cSub:'Choose a service and describe your needs to prepare your request.',business:'Business Development Department',contactnote:'For service inquiries and proposals',name:'Name *',org:'Organization *',email:'Email *',phone:'Phone',reason:'Request type',chosen:'Requested service',notes:'Requirements *',formnote:'Prototype only: prepares a message in your email application without sending it. Help desk integration requires internal approval and technical work.',mail:'Send',download:'Save request as file',official:'Official IDSC website ↗',draft:'Unpublished prototype for internal review. Services, publication and pricing are subject to IDSC approval.'};
 const translated=[...document.querySelectorAll('[data-t]')].map(el=>({el,ar:el.innerHTML,en:translations[el.dataset.t]}));
-let lng=0;
+let lng=contentManager.locale;
 const $=s=>document.querySelector(s), tr=(a,b)=>lng?b:a, label=s=>lng?s.en:s.ar, desc=s=>lng?s.e:s.a;
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asset=s=>'assets/'+s;
 function notify(x){$('#toast').textContent=x;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2500)}
 function options(o){return Object.entries(o).map(([k,v])=>'<option value="'+k+'">'+v[lng]+'</option>').join('')}
 function render(){document.documentElement.lang=lng?'en':'ar';document.documentElement.dir=lng?'ltr':'rtl';translated.forEach(({el,ar,en})=>el.innerHTML=lng?en:ar);$('#lang').textContent=lng?'AR':'EN';$('#services').setAttribute('aria-label',tr('خدمات المركز','IDSC Services'));let current=$('#serviceSelect').value;$('#serviceSelect').innerHTML='<option value="">'+tr('اختر الخدمة / عدة خدمات','Select service / multiple services')+'</option>'+catalog.map(s=>'<option value="'+s.id+'">'+esc(label(s))+'</option>').join('');$('#serviceSelect').value=current;let r=$('#reason').value;$('#reason').innerHTML='<option value="proposal">'+tr('طلب عرض فني ومالي','Request a proposal')+'</option><option value="inquiry">'+tr('استفسار','Inquiry')+'</option><option value="support">'+tr('متابعة خدمة قائمة','Follow up on an existing service')+'</option><option value="meeting">'+tr('طلب اجتماع تعريفي','Request an introductory meeting')+'</option>';if(r)$('#reason').value=r;syncMeetingFields();syncSponsor();renderCards();route(false)}
-const serviceMenu = [
- ['virtual-tours','الجولات الافتراضية','Virtual tours','تصوير بانورامي وأفلام وثائقية','360° photography and documentaries'],
- ['websites','المواقع والبوابات','Websites & portals','مواقع رسمية وخدمات إلكترونية','Institutional sites and online services'],
- ['systems','النظم المؤسسية','Enterprise systems','إدارة الموارد والمعرفة','Resource and knowledge management'],
- ['smart-library','نظام المكتبة الذكي','Smart Library System','إدارة المكتبات وإتاحة المعرفة','Library management and access to knowledge'],
- ['dashboards','اللوحات المعلوماتية','Dashboards','تحليل البيانات ومتابعة الأداء','Data analysis and performance tracking'],
- ['infrastructure','البنية التحتية','IT infrastructure','استشارات تقنية وشبكات وأمن معلومات','IT consulting, networks and security'],
- ['hosting','الاستضافة ومراكز البيانات','Hosting & data centers','استضافة المواقع والتطبيقات والبيانات','Web, application and data hosting'],
- ['mobile','تطبيقات المحمول','Mobile applications','تطوير التطبيقات وربط الخدمات','App development and integration'],
- ['documentation','التوثيق الإلكتروني','Digital documentation','رقمنة الوثائق وفهرستها وحفظها','Document digitization and archiving'],
- ['polls','استطلاعات الرأي','Opinion polls','بحوث الرأي العام وقياس الرضا','Public opinion and satisfaction surveys'],
- ['research','البحوث والدراسات','Research & studies','دراسات قطاعية وتقارير السوق','Sector studies and market reports'],
- ['strategies','الاستراتيجيات','Strategies','إعداد الخطط الوطنية ومتابعة التنفيذ','National planning and monitoring'],
- ['training','IDSC Academy','IDSC Academy','تدريب وبناء قدرات','Training and capacity building'],
- ['design','التصميم الجرافيكي','Graphic Design','هويات بصرية وحملات رقمية ونشر إلكتروني','Visual identities, digital campaigns and publishing'],
- ['sponsorship','الرعاية المؤسسية','Institutional sponsorship','فرص الرعاية والأسعار وخطوات المشاركة','Opportunities, pricing and how to participate'],
-];
+const serviceHints = {
+  "virtual-tours": [
+    "تصوير بانورامي وأفلام وثائقية",
+    "360° photography and documentaries"
+  ],
+  "websites": [
+    "مواقع رسمية وخدمات إلكترونية",
+    "Institutional sites and online services"
+  ],
+  "systems": [
+    "إدارة الموارد والمعرفة",
+    "Resource and knowledge management"
+  ],
+  "smart-library": [
+    "إدارة المكتبات وإتاحة المعرفة",
+    "Library management and access to knowledge"
+  ],
+  "dashboards": [
+    "تحليل البيانات ومتابعة الأداء",
+    "Data analysis and performance tracking"
+  ],
+  "infrastructure": [
+    "استشارات تقنية وشبكات وأمن معلومات",
+    "IT consulting, networks and security"
+  ],
+  "hosting": [
+    "استضافة المواقع والتطبيقات والبيانات",
+    "Web, application and data hosting"
+  ],
+  "mobile": [
+    "تطوير التطبيقات وربط الخدمات",
+    "App development and integration"
+  ],
+  "documentation": [
+    "رقمنة الوثائق وفهرستها وحفظها",
+    "Document digitization and archiving"
+  ],
+  "polls": [
+    "بحوث الرأي العام وقياس الرضا",
+    "Public opinion and satisfaction surveys"
+  ],
+  "research": [
+    "دراسات قطاعية وتقارير السوق",
+    "Sector studies and market reports"
+  ],
+  "strategies": [
+    "إعداد الخطط الوطنية ومتابعة التنفيذ",
+    "National planning and monitoring"
+  ],
+  "training": [
+    "تدريب وبناء قدرات",
+    "Training and capacity building"
+  ],
+  "design": [
+    "هويات بصرية وحملات رقمية ونشر إلكتروني",
+    "Visual identities, digital campaigns and publishing"
+  ],
+  "sponsorship": [
+    "فرص الرعاية والأسعار وخطوات المشاركة",
+    "Opportunities, pricing and how to participate"
+  ]
+};
 function renderCards(){
- $('#cards').innerHTML=serviceMenu.map(([id,ar,en,a,e])=>
-   '<a class="service-entry" href="#service/'+id+'"><strong>'+esc(tr(ar,en))+'</strong><span>'+esc(tr(a,e))+'</span></a>'
- ).join('');
+ const sections=serviceLayout(window.siteContent);
+ $('#cards').innerHTML=sections.filter(g=>g.items.length).map(g=>{
+   const links=g.items.map(id=>{
+     const service=catalog.find(s=>s.id===id);
+     return '<a class="service-entry" href="#service/'+id+'"><strong>'+esc(label(service))+'</strong><span>'+esc(serviceHints[id][lng])+'</span></a>';
+   }).join('');
+   return '<section class="service-group" aria-labelledby="group-'+g.id+'"><h2 id="group-'+g.id+'" data-group="'+g.id+'">'+esc(tr(g.ar,g.en))+'</h2><div class="group-items">'+links+'</div></section>';
+ }).join('');
 }
 // Source pages are from the previous-projects brochure, except for the Academy catalogue.
 function serviceOffer(s){
@@ -40,7 +90,7 @@ function route(scroll=true){document.querySelector('#detail video')?.pause?.();l
   +(s.id==='dashboards'?'<article class="detail-box"><h2>'+tr('مثال تفاعلي توضيحي','Interactive illustration')+'</h2><div class="mini-demo"><label for="period">'+tr('الفترة (بيانات افتراضية)','Period (synthetic data)')+'</label> <select id="period"><option>2025</option><option>2026</option></select><div class="bars" id="bars">'+[38,56,49,77,65,88].map(n=>'<div style="height:'+n+'%"></div>').join('')+'</div></div></article>':'')
   +(s.id==='sponsorship'?sponsorshipPage():serviceMaterials(s))+'</div>'
   +projectGallery(s.id)+clientSection(s.id);
-$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);notify(tr('تم نسخ الرابط','Link copied'))}catch{prompt(tr('انسخ الرابط التالي:','Copy this link:'),location.href)}};if($('#period'))$('#period').onchange=()=>{let v=$('#period').value==='2026'?[58,70,64,92,85,95]:[38,56,49,77,65,88];[...$('#bars').children].forEach((x,i)=>x.style.height=v[i]+'%')};if(scroll)window.scrollTo(0,0)}else{$('#main').classList.remove('hide');$('#detail').classList.remove('open');if(scroll){let id=hash.slice(1);setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}),30)}}}
+$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);notify(tr('تم نسخ الرابط','Link copied'))}catch{prompt(tr('انسخ الرابط التالي:','Copy this link:'),location.href)}};if($('#period'))$('#period').onchange=()=>{let v=$('#period').value==='2026'?[58,70,64,92,85,95]:[38,56,49,77,65,88];[...$('#bars').children].forEach((x,i)=>x.style.height=v[i]+'%')};if(scroll)window.scrollTo(0,0)}else{$('#main').classList.remove('hide');$('#detail').classList.remove('open');if(scroll){let id=hash.slice(1);setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}),30)}}contentManager.apply(s,lng)}
 let selectedPlace=null, placeRequest, pickerLanguage;
 const searchBox=$('#placeSearch'), mapFrame=$('#placeMap'), choices=$('#placeChoices'), statusBox=$('#placeStatus');
 function drawMap(query){

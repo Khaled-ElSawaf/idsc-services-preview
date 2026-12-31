@@ -184,3 +184,21 @@ footer{background-image:linear-gradient(#00243b66,#00243b66),url("assets/idsc-pa
 .academy-history li+li{border-top:1px solid var(--line)}
 .academy-history small{color:var(--blue);font-weight:700;white-space:nowrap}
 @media(max-width:800px){.academy-history>div{grid-template-columns:1fr}}
+
+/* Service directory */
+#services{background:#f3f7f9}
+#cards.stats-grid{display:flex;flex-direction:column;padding-block:clamp(18px,3vw,42px);gap:18px}
+.service-group{display:grid;grid-template-columns:26% minmax(0,1fr);align-items:stretch;border-radius:12px;background:white;overflow:hidden;border:1px solid #dce6eb}
+.service-group>h2{display:flex;flex-direction:column;justify-content:center;gap:12px;color:white;background:linear-gradient(115deg,#073c5312,#00354b22),url("assets/idsc-pattern.svg") center/cover;padding:clamp(20px,2vw,34px);margin:0;font-size:clamp(19px,1.6vw,25px);line-height:1.6}
+.service-group>h2:before{content:"";width:38px;height:4px;border-radius:4px;background:#ee3845}
+.group-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#e1e9ed}
+#cards .service-entry{background:#fff;padding:18px 24px;display:flex;justify-content:center;flex-direction:column}
+#cards .service-entry:last-child{grid-column:auto}
+#cards .service-entry:last-child:nth-child(odd){grid-column:1/-1}
+#cards .service-entry:before,#cards .service-entry:after{display:none}
+#cards .service-entry:hover,#cards .service-entry:focus-visible{background:#eaf5f8}
+#cards .service-entry strong{font-size:clamp(16px,1.25vw,19px);line-height:1.7;display:flex;justify-content:space-between;gap:10px;align-items:center}
+#cards .service-entry strong:after{margin:0}
+#cards .service-entry span{font-size:14px;margin-top:3px}
+@media(max-width:920px){.service-group{grid-template-columns:1fr}.service-group>h2{padding:14px 18px;flex-direction:row;align-items:center;justify-content:start;font-size:18px}.service-group>h2:before{width:4px;height:22px;flex-shrink:0}#cards .service-entry{padding:14px 18px}}
+@media(max-width:610px){.group-items{grid-template-columns:minmax(0,1fr)}.service-group>h2{font-size:17px}#cards .service-entry strong{font-size:16px}}

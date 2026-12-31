@@ -1,0 +1,1 @@
+window.siteContent = {"img:assets/clients/azhar.png":"assets/managed/b9466b169d4df641a8489950db19ad7297c0be0253aa9852835d5a117f0e62a4.webp","txt:home:0:خدمات المركز:0":"حلول ومنتجات المركز","txt:home:0:#service/documentation:التوثيق الإلكتروني:0":"نظام الوثائق الالكترونية الذكي","title:documentation:0":"نظام الوثائق الالكترونية الذكي"};
